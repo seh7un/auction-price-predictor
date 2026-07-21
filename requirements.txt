@@ -1,0 +1,25 @@
+# Core
+SQLAlchemy>=2.0
+pandas>=2.1
+numpy>=1.26
+scikit-learn>=1.4
+python-dotenv>=1.0
+
+# Scraping (optional at runtime; pipeline works with the offline sample source)
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.1
+
+# UI / 시각화
+streamlit>=1.33
+altair>=5.2
+matplotlib>=3.8
+
+# LLM extraction backend (optional; only needed for extraction.LLMExtractor)
+anthropic>=0.117
+
+# Later-stage models (not required to run; imported lazily)
+# xgboost>=2.0
+
+# Dev
+pytest>=8.0

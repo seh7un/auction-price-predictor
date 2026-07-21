@@ -1,0 +1,16 @@
+[project]
+name = "auction-price-predictor"
+version = "0.1.0"
+description = "신축 빌라 경매 낙찰가 예측 + 자기보정(self-calibration) 파이프라인"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100

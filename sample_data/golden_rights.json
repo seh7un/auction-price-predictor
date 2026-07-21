@@ -1,0 +1,77 @@
+[
+  {
+    "note": "본건은 소유자가 직접 점유하며 임차인이 존재하지 않음. 등기부상 말소기준권리 이후 인수되는 권리 없음.",
+    "gold": {"no_tenant": true, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "clean, wordy"
+  },
+  {
+    "note": "대항력 있는 임차인. 보증금 7,000만원 전액 매수인 인수. 선순위 근저당 1건.",
+    "gold": {"no_tenant": false, "opposing_tenant": true, "assumed_deposit_won": 70000000, "senior_claim": true, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "standard opposing tenant + deposit (rule should pass)"
+  },
+  {
+    "note": "임차인 대항력 있음. 인수액 8천만원.",
+    "gold": {"no_tenant": false, "opposing_tenant": true, "assumed_deposit_won": 80000000, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "deposit without 보증금 keyword, 천 unit — rule likely misses amount"
+  },
+  {
+    "note": "선순위 임차인, 배당 후 미회수 보증금 5,000만원을 매수인이 인수함.",
+    "gold": {"no_tenant": false, "opposing_tenant": true, "assumed_deposit_won": 50000000, "senior_claim": true, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "'선순위 임차인' implies opposing but no 대항력 word — rule misses tenant+deposit"
+  },
+  {
+    "note": "전입세대 있으나 말소기준권리보다 후순위로 대항력 없음. 매수인 인수 부담 없음.",
+    "gold": {"no_tenant": false, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "negation: 대항력 없음 — rule false-positives on 대항력"
+  },
+  {
+    "note": "유치권 배제 결정 있음(공사업자 유치권 불성립 확정).",
+    "gold": {"no_tenant": false, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "lien EXCLUDED — rule false-positives on 유치권"
+  },
+  {
+    "note": "대항력 임차인 2인, 보증금 각 6,000만원 및 4,000만원 전액 매수인 인수.",
+    "gold": {"no_tenant": false, "opposing_tenant": true, "assumed_deposit_won": 100000000, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "two deposits to sum — rule grabs only first"
+  },
+  {
+    "note": "임차보증금 1억5천만원 중 배당으로 1억원 회수, 잔여 5,000만원 매수인 인수.",
+    "gold": {"no_tenant": false, "opposing_tenant": true, "assumed_deposit_won": 50000000, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "partial assumption — only residual 5,000만 is assumed"
+  },
+  {
+    "note": "근저당권 채권최고액 3억원 설정. 대항력 임차인 보증금 7,000만원 매수인 인수.",
+    "gold": {"no_tenant": false, "opposing_tenant": true, "assumed_deposit_won": 70000000, "senior_claim": true, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "distractor 3억 근저당; deposit is 7,000만 not 3억"
+  },
+  {
+    "note": "공유지분(2/3) 매각 사건. 나머지 지분권자 우선매수 신고 가능.",
+    "gold": {"no_tenant": false, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": true, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "share sale"
+  },
+  {
+    "note": "위반건축물 등재(옥탑 무단증축). 이행강제금 부과 이력 있음.",
+    "gold": {"no_tenant": false, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": true, "land_right_unregistered": false},
+    "note_en": "illegal building"
+  },
+  {
+    "note": "법정지상권 성립 여지 있는 건물임. 토지는 별도 소유자.",
+    "gold": {"no_tenant": false, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": true, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "statutory superficies"
+  },
+  {
+    "note": "대지권 미등기 상태이며, 추후 대지권 취득에 별도 비용이 발생할 수 있음.",
+    "gold": {"no_tenant": false, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": true},
+    "note_en": "land right unregistered"
+  },
+  {
+    "note": "유치권 신고 있으며 성립 여부 다툼. 동시에 대항력 임차인 보증금 6,000만원 인수 필요.",
+    "gold": {"no_tenant": false, "opposing_tenant": true, "assumed_deposit_won": 60000000, "senior_claim": false, "lien": true, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "combined lien + tenant deposit"
+  },
+  {
+    "note": "임차인 전원 배당요구하여 보증금 전액 배당예정, 매수인 인수 보증금 없음.",
+    "gold": {"no_tenant": false, "opposing_tenant": false, "assumed_deposit_won": 0, "senior_claim": false, "lien": false, "statutory_superficies": false, "share_sale": false, "illegal_building": false, "land_right_unregistered": false},
+    "note_en": "tenants fully distributed — no assumption despite 보증금 mention"
+  }
+]
